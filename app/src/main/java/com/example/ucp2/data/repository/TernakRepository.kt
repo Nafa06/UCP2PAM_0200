@@ -4,6 +4,7 @@ import com.example.ucp2.data.local.SessionManager
 import com.example.ucp2.data.model.ErrorResponse
 import com.example.ucp2.data.model.Hewan
 import com.example.ucp2.data.model.HewanRequest
+import com.example.ucp2.data.model.LoginRequest
 import com.example.ucp2.data.model.LoginResponse
 import com.example.ucp2.data.model.RegisterRequest
 import com.example.ucp2.data.model.RegisterResponse
@@ -62,5 +63,26 @@ class NetworkTernakRepository(
         } catch (e: Exception) {
             Result.failure(Exception("Gagal terhubung ke server: ${e.localizedMessage}"))
         }
+    }
+
+    override suspend fun login(email: String, password: String): Result<LoginResponse> {
+        return try {
+            val response = apiService.login(LoginRequest(email, password))
+            if (response.isSuccessful && response.body() != null) {
+                val body = response.body()!!
+                if (!body.token.isNullOrBlank() && body.user != null) {
+                    sessionManager.saveSession(body.token, body.user.id, body.user.username)
+                }
+                Result.success(body)
+            } else {
+                Result.failure(Exception(parseErrorMessage(response)))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Gagal terhubung ke server: ${e.localizedMessage}"))
+        }
+    }
+
+    override fun logout() {
+        sessionManager.clearSession()
     }
 }
