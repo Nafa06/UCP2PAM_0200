@@ -1,9 +1,13 @@
 package com.example.ucp2.ui.components
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -12,7 +16,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.ucp2.data.model.Hewan
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -67,4 +74,23 @@ fun TernakTopAppBar(
             }
         }
     )
+}
+
+@Composable
+fun KartuHewan(
+    hewan: Hewan,
+    onItemClick: (Int) -> Unit,
+    onDeleteClick: (Hewan) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val isTersedia = hewan.status.equals("tersedia", ignoreCase = true)
+
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { onItemClick(hewan.id) },
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+    }
 }
