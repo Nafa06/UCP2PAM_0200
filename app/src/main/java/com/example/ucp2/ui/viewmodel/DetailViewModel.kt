@@ -42,4 +42,15 @@ class DetailViewModel(
             }
         }
     }
+
+    fun deleteHewan(onDeleted: () -> Unit) {
+        viewModelScope.launch {
+            val result = repository.deleteHewan(hewanId)
+            result.onSuccess {
+                onDeleted()
+            }.onFailure { err ->
+                statusUiDetail = StatusUiDetail.Error(err.message ?: "Gagal menghapus data")
+            }
+        }
+    }
 }
