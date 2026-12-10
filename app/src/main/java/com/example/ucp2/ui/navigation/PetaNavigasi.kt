@@ -4,10 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.ucp2.TernakKuApplication
+import com.example.ucp2.ui.view.HalamanDetail
 import com.example.ucp2.ui.view.HalamanEntry
 import com.example.ucp2.ui.view.HalamanHome
 import com.example.ucp2.ui.view.HalamanLogin
@@ -73,6 +76,20 @@ fun PetaNavigasi(
 
         composable(DestinasiEntry.route) {
             HalamanEntry(
+                navigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            HalamanDetail(
+                navigateToEditItem = { id ->
+                    navController.navigate("${DestinasiEdit.route}/$id")
+                },
                 navigateBack = { navController.popBackStack() }
             )
         }
