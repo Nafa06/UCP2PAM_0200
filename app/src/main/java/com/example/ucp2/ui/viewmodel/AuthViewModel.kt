@@ -85,5 +85,23 @@ class AuthViewModel(private val repository: TernakRepository) : ViewModel() {
                 return
             }
         }
+
+        viewModelScope.launch {
+            uiState = uiState.copy(isLoading = true, errorMessage = null)
+            val result = repository.register(username, email, password)
+            result.onSuccess { res ->
+                uiState = uiState.copy(
+                    isLoading = false,
+                    password = "",
+                    successMessage = res.message
+                )
+                onSuccess()
+            }.onFailure { err ->
+                uiState = uiState.copy(
+                    isLoading = false,
+                    errorMessage = err.message ?: "Registrasi gagal"
+                )
+            }
+        }
     }
 }
