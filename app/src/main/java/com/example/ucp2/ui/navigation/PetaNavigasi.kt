@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ucp2.TernakKuApplication
+import com.example.ucp2.ui.view.HalamanHome
 import com.example.ucp2.ui.view.HalamanLogin
 import com.example.ucp2.ui.view.HalamanRegister
 
@@ -49,6 +50,22 @@ fun PetaNavigasi(
                 },
                 onNavigateBack = {
                     navController.popBackStack()
+                }
+            )
+        }
+
+        composable(DestinasiHome.route) {
+            HalamanHome(
+                navigateToItemEntry = {
+                    navController.navigate(DestinasiEntry.route)
+                },
+                navigateToItemDetail = { id ->
+                    navController.navigate("${DestinasiDetail.route}/$id")
+                },
+                onLogout = {
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
                 }
             )
         }
