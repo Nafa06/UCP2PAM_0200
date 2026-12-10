@@ -42,5 +42,19 @@ class EntryViewModel(private val repository: TernakRepository) : ViewModel() {
             )
             return
         }
+
+        viewModelScope.launch {
+            uiStateHewan = uiStateHewan.copy(isLoading = true, errorMessage = null)
+            val result = repository.createHewan(uiStateHewan.detailHewan.toHewanRequest())
+            result.onSuccess {
+                uiStateHewan = uiStateHewan.copy(isLoading = false)
+                onSuccess()
+            }.onFailure { err ->
+                uiStateHewan = uiStateHewan.copy(
+                    isLoading = false,
+                    errorMessage = err.message ?: "Gagal menyimpan data"
+                )
+            }
+        }
     }
 }
