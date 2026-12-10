@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
@@ -20,6 +21,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -27,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.ucp2.data.model.DetailHewanForm
 import com.example.ucp2.data.model.Hewan
@@ -180,5 +183,45 @@ fun FormInputHewan(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        OutlinedTextField(
+            value = detailHewan.nama,
+            onValueChange = { onValueChange(detailHewan.copy(nama = it)) },
+            label = { Text("Nama Hewan Ternak *") },
+            placeholder = { Text("Contoh: Sapi Limousin Super") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        OutlinedTextField(
+            value = detailHewan.jenis,
+            onValueChange = { onValueChange(detailHewan.copy(jenis = it)) },
+            label = { Text("Jenis Hewan *") },
+            placeholder = { Text("Contoh: Sapi / Kambing / Domba") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        OutlinedTextField(
+            value = detailHewan.tanggalLahir,
+            onValueChange = { onValueChange(detailHewan.copy(tanggalLahir = it)) },
+            label = { Text("Tanggal Lahir (YYYY-MM-DD)") },
+            placeholder = { Text("2025-05-20") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        OutlinedTextField(
+            value = detailHewan.harga,
+            onValueChange = { input ->
+                if (input.all { it.isDigit() }) {
+                    onValueChange(detailHewan.copy(harga = input))
+                }
+            },
+            label = { Text("Harga (Rp) *") },
+            placeholder = { Text("Contoh: 25000000") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
