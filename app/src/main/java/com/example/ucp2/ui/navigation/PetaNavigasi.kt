@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ucp2.TernakKuApplication
 import com.example.ucp2.ui.view.HalamanLogin
+import com.example.ucp2.ui.view.HalamanRegister
 
 @Composable
 fun PetaNavigasi(
@@ -37,6 +38,17 @@ fun PetaNavigasi(
                 },
                 onNavigateToRegister = {
                     navController.navigate(DestinasiRegister.route)
+                }
+            )
+        }
+
+        composable(DestinasiRegister.route) {
+            HalamanRegister(
+                onRegisterSuccess = {
+                    navController.popBackStack()
+                },
+                onNavigateBack = {
+                    navController.popBackStack()
                 }
             )
         }
