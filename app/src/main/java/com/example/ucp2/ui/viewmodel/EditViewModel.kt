@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.ucp2.data.model.DetailHewanForm
 import com.example.ucp2.data.model.UIStateHewan
 import com.example.ucp2.data.model.toDetailHewanForm
+import com.example.ucp2.data.model.toHewanRequest
 import com.example.ucp2.data.repository.TernakRepository
 import com.example.ucp2.ui.navigation.DestinasiEdit
 import kotlinx.coroutines.launch
@@ -72,6 +73,20 @@ class EditViewModel(
                 errorMessage = "Pastikan semua kolom terisi dengan format yang benar"
             )
             return
+        }
+
+        viewModelScope.launch {
+            uiStateHewan = uiStateHewan.copy(isLoading = true, errorMessage = null)
+            val result = repository.updateHewan(hewanId, uiStateHewan.detailHewan.toHewanRequest())
+            result.onSuccess {
+                uiStateHewan = uiStateHewan.copy(isLoading = false)
+                onSuccess()
+            }.onFailure { err ->
+                uiStateHewan = uiStateHewan.copy(
+                    isLoading = false,
+                    errorMessage = err.message ?: "Gagal memperbarui data"
+                )
+            }
         }
     }
 }
