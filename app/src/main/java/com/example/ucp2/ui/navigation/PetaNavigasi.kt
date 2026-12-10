@@ -1,2 +1,22 @@
 package com.example.ucp2.ui.navigation
 
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.example.ucp2.TernakKuApplication
+
+@Composable
+fun PetaNavigasi(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController()
+) {
+    val context = LocalContext.current
+    val app = context.applicationContext as TernakKuApplication
+    val startDestination = if (app.container.sessionManager.isLoggedIn()) {
+        DestinasiHome.route
+    } else {
+        DestinasiLogin.route
+    }
+}
