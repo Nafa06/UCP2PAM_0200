@@ -34,4 +34,13 @@ class EntryViewModel(private val repository: TernakRepository) : ViewModel() {
                 hargaValid &&
                 tanggalValid
     }
+
+    fun saveHewan(onSuccess: () -> Unit) {
+        if (!validasiInput()) {
+            uiStateHewan = uiStateHewan.copy(
+                errorMessage = "Pastikan nama, jenis, harga (>0), dan format tanggal (YYYY-MM-DD) valid"
+            )
+            return
+        }
+    }
 }
