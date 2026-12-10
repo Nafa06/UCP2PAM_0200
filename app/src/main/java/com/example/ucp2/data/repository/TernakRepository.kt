@@ -5,6 +5,7 @@ import com.example.ucp2.data.model.ErrorResponse
 import com.example.ucp2.data.model.Hewan
 import com.example.ucp2.data.model.HewanRequest
 import com.example.ucp2.data.model.LoginResponse
+import com.example.ucp2.data.model.RegisterRequest
 import com.example.ucp2.data.model.RegisterResponse
 import com.example.ucp2.data.remote.TernakApiService
 import com.google.gson.Gson
@@ -43,6 +44,23 @@ class NetworkTernakRepository(
             }
         } catch (e: Exception) {
             "Terjadi kesalahan (${response.code()})"
+        }
+    }
+
+    override suspend fun register(
+        username: String,
+        email: String,
+        password: String
+    ): Result<RegisterResponse> {
+        return try {
+            val response = apiService.register(RegisterRequest(username, email, password))
+            if (response.isSuccessful && response.body() != null) {
+                Result.success(response.body()!!)
+            } else {
+                Result.failure(Exception(parseErrorMessage(response)))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Gagal terhubung ke server: ${e.localizedMessage}"))
         }
     }
 }
