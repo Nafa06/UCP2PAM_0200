@@ -9,7 +9,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -130,6 +133,30 @@ fun KartuHewan(
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 4.dp)
                 )
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                AssistChip(
+                    onClick = {},
+                    label = {
+                        Text(
+                            text = hewan.status.uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
+                    colors = AssistChipDefaults.assistChipColors(
+                        containerColor = if (isTersedia) Color(0xFFE8F5E9) else Color(0xFFFFEBEE),
+                        labelColor = if (isTersedia) Color(0xFF2E7D32) else Color(0xFFC62828)
+                    )
+                )
+                IconButton(onClick = { onDeleteClick(hewan) }) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = "Hapus Hewan",
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
             }
         }
     }
