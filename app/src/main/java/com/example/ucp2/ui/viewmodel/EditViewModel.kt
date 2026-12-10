@@ -65,4 +65,13 @@ class EditViewModel(
                 hargaValid &&
                 tanggalValid
     }
+
+    fun updateHewan(onSuccess: () -> Unit) {
+        if (!validasiInput()) {
+            uiStateHewan = uiStateHewan.copy(
+                errorMessage = "Pastikan semua kolom terisi dengan format yang benar"
+            )
+            return
+        }
+    }
 }
