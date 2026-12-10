@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ucp2.TernakKuApplication
 import com.example.ucp2.ui.view.HalamanDetail
+import com.example.ucp2.ui.view.HalamanEdit
 import com.example.ucp2.ui.view.HalamanEntry
 import com.example.ucp2.ui.view.HalamanHome
 import com.example.ucp2.ui.view.HalamanLogin
@@ -90,6 +91,17 @@ fun PetaNavigasi(
                 navigateToEditItem = { id ->
                     navController.navigate("${DestinasiEdit.route}/$id")
                 },
+                navigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            HalamanEdit(
                 navigateBack = { navController.popBackStack() }
             )
         }
