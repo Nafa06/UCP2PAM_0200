@@ -5,8 +5,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.ucp2.TernakKuApplication
+import com.example.ucp2.ui.view.HalamanLogin
 
 @Composable
 fun PetaNavigasi(
@@ -26,5 +28,17 @@ fun PetaNavigasi(
         startDestination = startDestination,
         modifier = modifier
     ) {
+        composable(DestinasiLogin.route) {
+            HalamanLogin(
+                onLoginSuccess = {
+                    navController.navigate(DestinasiHome.route) {
+                        popUpTo(DestinasiLogin.route) { inclusive = true }
+                    }
+                },
+                onNavigateToRegister = {
+                    navController.navigate(DestinasiRegister.route)
+                }
+            )
+        }
     }
 }
