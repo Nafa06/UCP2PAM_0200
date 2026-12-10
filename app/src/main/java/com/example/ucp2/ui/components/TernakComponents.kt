@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ucp2.data.model.DetailHewanForm
 import com.example.ucp2.data.model.Hewan
 import java.text.NumberFormat
 import java.util.Locale
@@ -159,5 +160,25 @@ fun KartuHewan(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun FormInputHewan(
+    detailHewan: DetailHewanForm,
+    onValueChange: (DetailHewanForm) -> Unit,
+    isEntryValid: Boolean,
+    isLoading: Boolean,
+    errorMessage: String?,
+    tombolText: String,
+    onSimpanClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
     }
 }
