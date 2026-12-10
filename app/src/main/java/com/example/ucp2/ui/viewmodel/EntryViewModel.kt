@@ -4,9 +4,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.ucp2.data.model.DetailHewanForm
 import com.example.ucp2.data.model.UIStateHewan
+import com.example.ucp2.data.model.toHewanRequest
 import com.example.ucp2.data.repository.TernakRepository
+import kotlinx.coroutines.launch
 
 class EntryViewModel(private val repository: TernakRepository) : ViewModel() {
 
@@ -19,5 +22,16 @@ class EntryViewModel(private val repository: TernakRepository) : ViewModel() {
             isEntryValid = validasiInput(detailHewan),
             errorMessage = null
         )
+    }
+
+    private fun validasiInput(uiState: DetailHewanForm = uiStateHewan.detailHewan): Boolean {
+        val hargaValid = (uiState.harga.toIntOrNull() ?: 0) > 0
+        val tanggalValid = uiState.tanggalLahir.isBlank() ||
+                Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(uiState.tanggalLahir.trim())
+
+        return uiState.nama.isNotBlank() &&
+                uiState.jenis.isNotBlank() &&
+                hargaValid &&
+                tanggalValid
     }
 }
