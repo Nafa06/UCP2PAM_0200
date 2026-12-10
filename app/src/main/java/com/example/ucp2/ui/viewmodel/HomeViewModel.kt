@@ -51,4 +51,14 @@ class HomeViewModel(private val repository: TernakRepository) : ViewModel() {
             }
         }
     }
+
+    fun updateSearchQuery(query: String) {
+        searchQuery = query
+        applyFilterAndSearch()
+    }
+
+    fun updateStatusFilter(filter: String) {
+        selectedStatusFilter = filter
+        applyFilterAndSearch()
+    }
 }
