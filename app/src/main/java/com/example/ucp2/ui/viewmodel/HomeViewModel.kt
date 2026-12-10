@@ -61,4 +61,16 @@ class HomeViewModel(private val repository: TernakRepository) : ViewModel() {
         selectedStatusFilter = filter
         applyFilterAndSearch()
     }
+
+    private fun applyFilterAndSearch() {
+        val filtered = allHewanCache.filter { hewan ->
+            val cocokStatus = selectedStatusFilter == "semua" ||
+                    hewan.status.equals(selectedStatusFilter, ignoreCase = true)
+            val cocokQuery = searchQuery.isBlank() ||
+                    hewan.nama.contains(searchQuery, ignoreCase = true) ||
+                    hewan.jenis.contains(searchQuery, ignoreCase = true)
+            cocokStatus && cocokQuery
+        }
+        statusUiHome = StatusUiHome.Success(filtered)
+    }
 }
