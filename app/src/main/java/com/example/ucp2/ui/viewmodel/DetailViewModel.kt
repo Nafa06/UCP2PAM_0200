@@ -5,9 +5,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.ucp2.data.model.Hewan
 import com.example.ucp2.data.repository.TernakRepository
 import com.example.ucp2.ui.navigation.DestinasiDetail
+import kotlinx.coroutines.launch
 
 sealed interface StatusUiDetail {
     data class Success(val hewan: Hewan) : StatusUiDetail
@@ -27,5 +29,17 @@ class DetailViewModel(
 
     init {
         getHewanById()
+    }
+
+    fun getHewanById() {
+        viewModelScope.launch {
+            statusUiDetail = StatusUiDetail.Loading
+            val result = repository.getHewanById(hewanId)
+            result.onSuccess { hewan ->
+                statusUiDetail = StatusUiDetail.Success(hewan)
+            }.onFailure { err ->
+                statusUiDetail = StatusUiDetail.Error(err.message ?: "Data tidak ditemukan")
+            }
+        }
     }
 }
