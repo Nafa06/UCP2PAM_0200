@@ -85,4 +85,24 @@ class NetworkTernakRepository(
     override fun logout() {
         sessionManager.clearSession()
     }
+
+    override fun isLoggedIn(): Boolean = sessionManager.isLoggedIn()
+
+    override fun getUsername(): String = sessionManager.getUsername()
+
+    override suspend fun getAllHewan(): Result<List<Hewan>> {
+        return try {
+            val response = apiService.getAllHewan()
+            if (response.isSuccessful && response.body() != null) {
+                Result.success(response.body()!!.data)
+            } else {
+                if (response.code() == 401 || response.code() == 403) {
+                    sessionManager.clearSession()
+                }
+                Result.failure(Exception(parseErrorMessage(response)))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Gagal memuat data ternak: ${e.localizedMessage}"))
+        }
+    }
 }
