@@ -147,4 +147,17 @@ class NetworkTernakRepository(
             Result.failure(Exception("Gagal memperbarui data ternak: ${e.localizedMessage}"))
         }
     }
+
+    override suspend fun deleteHewan(id: Int): Result<String> {
+        return try {
+            val response = apiService.deleteHewan(id)
+            if (response.isSuccessful && response.body() != null) {
+                Result.success(response.body()!!.message)
+            } else {
+                Result.failure(Exception(parseErrorMessage(response)))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Gagal menghapus data ternak: ${e.localizedMessage}"))
+        }
+    }
 }
