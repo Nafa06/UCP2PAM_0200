@@ -73,4 +73,20 @@ class HomeViewModel(private val repository: TernakRepository) : ViewModel() {
         }
         statusUiHome = StatusUiHome.Success(filtered)
     }
+
+    fun deleteHewan(id: Int) {
+        viewModelScope.launch {
+            val result = repository.deleteHewan(id)
+            result.onSuccess {
+                loadHewan()
+            }.onFailure { err ->
+                statusUiHome = StatusUiHome.Error(err.message ?: "Gagal menghapus data")
+            }
+        }
+    }
+
+    fun logout(onLoggedOut: () -> Unit) {
+        repository.logout()
+        onLoggedOut()
+    }
 }
