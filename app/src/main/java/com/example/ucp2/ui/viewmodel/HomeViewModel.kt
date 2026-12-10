@@ -1,9 +1,35 @@
 package com.example.ucp2.ui.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
 import com.example.ucp2.data.model.Hewan
+import com.example.ucp2.data.repository.TernakRepository
 
 sealed interface StatusUiHome {
     data class Success(val daftarHewan: List<Hewan>) : StatusUiHome
     data class Error(val pesan: String, val isUnauthorized: Boolean = false) : StatusUiHome
     data object Loading : StatusUiHome
+}
+
+class HomeViewModel(private val repository: TernakRepository) : ViewModel() {
+
+    var statusUiHome: StatusUiHome by mutableStateOf(StatusUiHome.Loading)
+        private set
+
+    var searchQuery by mutableStateOf("")
+        private set
+
+    var selectedStatusFilter by mutableStateOf("semua")
+        private set
+
+    private var allHewanCache: List<Hewan> = emptyList()
+
+    val currentUsername: String
+        get() = repository.getUsername()
+
+    init {
+        loadHewan()
+    }
 }
