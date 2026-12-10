@@ -61,4 +61,29 @@ class AuthViewModel(private val repository: TernakRepository) : ViewModel() {
             }
         }
     }
+
+    fun register(onSuccess: () -> Unit) {
+        val username = uiState.username.trim()
+        val email = uiState.email.trim()
+        val password = uiState.password
+
+        when {
+            username.length < 3 -> {
+                uiState = uiState.copy(errorMessage = "Username minimal 3 karakter")
+                return
+            }
+            username.contains(" ") -> {
+                uiState = uiState.copy(errorMessage = "Username tidak boleh mengandung spasi")
+                return
+            }
+            !email.contains("@") -> {
+                uiState = uiState.copy(errorMessage = "Format email tidak valid")
+                return
+            }
+            password.length < 8 -> {
+                uiState = uiState.copy(errorMessage = "Password minimal 8 karakter")
+                return
+            }
+        }
+    }
 }
