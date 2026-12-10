@@ -54,4 +54,15 @@ class EditViewModel(
             errorMessage = null
         )
     }
+
+    private fun validasiInput(uiState: DetailHewanForm = uiStateHewan.detailHewan): Boolean {
+        val hargaValid = (uiState.harga.toIntOrNull() ?: 0) > 0
+        val tanggalValid = uiState.tanggalLahir.isBlank() ||
+                Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(uiState.tanggalLahir.trim())
+
+        return uiState.nama.isNotBlank() &&
+                uiState.jenis.isNotBlank() &&
+                hargaValid &&
+                tanggalValid
+    }
 }
