@@ -4,7 +4,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.ucp2.data.repository.TernakRepository
+import kotlinx.coroutines.launch
 
 data class AuthUiState(
     val username: String = "",
@@ -34,5 +36,29 @@ class AuthViewModel(private val repository: TernakRepository) : ViewModel() {
 
     fun clearMessages() {
         uiState = uiState.copy(errorMessage = null, successMessage = null)
+    }
+
+    fun login(onSuccess: () -> Unit) {
+        val email = uiState.email.trim()
+        val password = uiState.password
+
+        if (email.isBlank() || password.isBlank()) {
+            uiState = uiState.copy(errorMessage = "Email dan password wajib diisi")
+            return
+        }
+
+        viewModelScope.launch {
+            uiState = uiState.copy(isLoading = true, errorMessage = null)
+            val result = repository.login(email, password)
+            result.onSuccess {
+                uiState = uiState.copy(isLoading = false, password = "")
+                onSuccess()
+            }.onFailure { err ->
+                uiState = uiState.copy(
+                    isLoading = false,
+                    errorMessage = err.message ?: "Login gagal"
+                )
+            }
+        }
     }
 }
