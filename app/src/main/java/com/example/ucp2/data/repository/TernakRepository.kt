@@ -133,4 +133,18 @@ class NetworkTernakRepository(
             Result.failure(Exception("Gagal menambah data ternak: ${e.localizedMessage}"))
         }
     }
+
+    override suspend fun updateHewan(id: Int, request: HewanRequest): Result<Hewan> {
+        return try {
+            val response = apiService.updateHewan(id, request)
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                Result.success(data)
+            } else {
+                Result.failure(Exception(parseErrorMessage(response)))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Gagal memperbarui data ternak: ${e.localizedMessage}"))
+        }
+    }
 }
