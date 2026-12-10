@@ -105,4 +105,18 @@ class NetworkTernakRepository(
             Result.failure(Exception("Gagal memuat data ternak: ${e.localizedMessage}"))
         }
     }
+
+    override suspend fun getHewanById(id: Int): Result<Hewan> {
+        return try {
+            val response = apiService.getHewanById(id)
+            val data = response.body()?.data
+            if (response.isSuccessful && data != null) {
+                Result.success(data)
+            } else {
+                Result.failure(Exception(parseErrorMessage(response)))
+            }
+        } catch (e: Exception) {
+            Result.failure(Exception("Gagal memuat detail ternak: ${e.localizedMessage}"))
+        }
+    }
 }
