@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.ucp2.data.model.DetailHewanForm
 import com.example.ucp2.data.model.UIStateHewan
 import com.example.ucp2.data.model.toDetailHewanForm
 import com.example.ucp2.data.repository.TernakRepository
@@ -44,5 +45,13 @@ class EditViewModel(
                 )
             }
         }
+    }
+
+    fun updateUiState(detailHewan: DetailHewanForm) {
+        uiStateHewan = uiStateHewan.copy(
+            detailHewan = detailHewan,
+            isEntryValid = validasiInput(detailHewan),
+            errorMessage = null
+        )
     }
 }
