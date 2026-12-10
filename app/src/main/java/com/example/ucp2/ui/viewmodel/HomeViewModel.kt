@@ -4,8 +4,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.ucp2.data.model.Hewan
 import com.example.ucp2.data.repository.TernakRepository
+import kotlinx.coroutines.launch
 
 sealed interface StatusUiHome {
     data class Success(val daftarHewan: List<Hewan>) : StatusUiHome
@@ -31,5 +33,22 @@ class HomeViewModel(private val repository: TernakRepository) : ViewModel() {
 
     init {
         loadHewan()
+    }
+
+    fun loadHewan() {
+        viewModelScope.launch {
+            statusUiHome = StatusUiHome.Loading
+            val result = repository.getAllHewan()
+            result.onSuccess { list ->
+                allHewanCache = list
+                applyFilterAndSearch()
+            }.onFailure { err ->
+                val unauthorized = !repository.isLoggedIn()
+                statusUiHome = StatusUiHome.Error(
+                    pesan = err.message ?: "Gagal memuat data",
+                    isUnauthorized = unauthorized
+                )
+            }
+        }
     }
 }
