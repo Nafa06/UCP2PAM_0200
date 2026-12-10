@@ -2,8 +2,11 @@ package com.example.ucp2.data
 
 import android.content.Context
 import com.example.ucp2.data.local.SessionManager
+import com.example.ucp2.data.remote.AuthInterceptor
 import com.example.ucp2.data.repository.TernakRepository
+import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import java.util.concurrent.TimeUnit
 
 interface AppContainer {
     val sessionManager: SessionManager
@@ -21,5 +24,14 @@ class DefaultAppContainer(context: Context) : AppContainer {
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
+    }
+
+    private val okHttpClient: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(sessionManager))
+            .addInterceptor(loggingInterceptor)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .build()
     }
 }
